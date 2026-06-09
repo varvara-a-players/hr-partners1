@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Партнёрская программа A-Players — для HR-менеджеров и рекрутеров</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0D0D0D;
+    --green:#356854;
+    --green-deep:#2a523f;
+    --coral:#D97757;
+    --cream:#F8F7F3;
+    --line:#e3ddd2;
+    --muted:#6b6257;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Montserrat',-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+
+  h2{
+    font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.12;
+    margin-bottom:8px;color:var(--ink);
+  }
+  .eyebrow{
+    font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--coral);margin-bottom:16px;
+  }
+  .lead{font-size:17px;color:var(--muted);margin-bottom:14px}
+  p{margin-bottom:14px}
+  strong{font-weight:700}
+
+  /* HERO */
+  .hero{
+    background:var(--green);color:#fff;border-bottom:none;
+    padding:72px 0 64px;text-align:center;
+  }
+  .wordmark{
+    font-weight:900;letter-spacing:.16em;font-size:clamp(34px,9vw,72px);
+    color:var(--coral);line-height:1;
+    -webkit-text-stroke:1px rgba(255,255,255,.25);
+  }
+  .hero .tag{
+    display:inline-block;margin-top:26px;font-size:12px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7);
+    border:1px solid rgba(255,255,255,.3);padding:7px 16px;border-radius:100px;
+  }
+  .hero h1{
+    font-size:clamp(28px,5.5vw,46px);font-weight:800;letter-spacing:-.025em;
+    line-height:1.08;margin:24px auto 14px;max-width:13ch;
+  }
+  .hero .sub{font-size:18px;color:rgba(255,255,255,.82);font-weight:500;max-width:30ch;margin:0 auto}
+
+  /* callout */
+  .callout{
+    background:#fff;border:1px solid var(--line);border-left:4px solid var(--coral);
+    padding:20px 24px;border-radius:4px;font-weight:600;font-size:16px;margin-top:8px;
+  }
+
+  /* steps */
+  .steps{display:grid;gap:18px;margin-top:28px}
+  .step{display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:start}
+  .step .n{
+    width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;
+    font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;
+  }
+  .step h3{font-size:17px;font-weight:700;margin-bottom:3px}
+  .step p{font-size:15px;color:var(--muted);margin:0}
+
+  /* model cards */
+  .models{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 26px;
+    position:relative;
+  }
+  .card.featured{border-color:var(--green);box-shadow:0 8px 30px rgba(53,104,84,.1)}
+  .card .badge{
+    position:absolute;top:-11px;left:26px;background:var(--green);color:#fff;
+    font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 12px;border-radius:100px;
+  }
+  .card .model-name{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:10px}
+  .card .price{font-size:38px;font-weight:800;letter-spacing:-.02em;line-height:1}
+  .card .price span{font-size:16px;font-weight:600;color:var(--muted)}
+  .card .desc{font-size:14px;color:var(--muted);margin:14px 0 0}
+  .card ul{list-style:none;margin-top:16px}
+  .card li{font-size:14px;padding:7px 0 7px 26px;position:relative;border-top:1px solid var(--line)}
+  .card li::before{content:"";position:absolute;left:4px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--coral)}
+
+  /* calculator */
+  .calc-section{background:var(--green);color:#fff;border-bottom:none}
+  .calc-section .eyebrow{color:#f0c9b8}
+  .calc-section h2{color:#fff}
+  .calc-section .lead{color:rgba(255,255,255,.8)}
+  .calc{
+    background:var(--cream);color:var(--ink);border-radius:16px;
+    padding:32px;margin-top:28px;box-shadow:0 20px 50px rgba(0,0,0,.18);
+  }
+  .toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#ece6db;padding:6px;border-radius:12px;margin-bottom:28px}
+  .toggle button{
+    font-family:inherit;border:none;background:transparent;cursor:pointer;
+    padding:14px 10px;border-radius:8px;font-weight:700;font-size:15px;color:var(--muted);
+    transition:all .18s ease;line-height:1.2;
+  }
+  .toggle button .small{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;margin-top:3px;opacity:.7}
+  .toggle button.active{background:var(--green);color:#fff;box-shadow:0 4px 14px rgba(53,104,84,.28)}
+  .toggle button.active .small{opacity:.85}
+
+  .field{margin-bottom:24px}
+  .field label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:15px;margin-bottom:12px}
+  .field label .val{font-weight:800;font-size:19px;color:var(--green)}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;
+    background:#ddd5c8;outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;
+    background:var(--coral);cursor:pointer;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:24px;height:24px;border-radius:50%;background:var(--coral);cursor:pointer;
+    border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.2);
+  }
+  .hint{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.4}
+  #cpaField{transition:opacity .2s ease}
+
+  .result{
+    background:var(--green);color:#fff;border-radius:12px;padding:26px 28px;margin-top:4px;
+    display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;
+  }
+  .result .r-label{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+  .result .r-month{font-size:40px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+  .result .r-year{text-align:right}
+  .result .r-year .ry-num{font-size:24px;font-weight:800;color:#f3cdbc}
+  .calc-foot{font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.5}
+
+  /* criteria */
+  .crit{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  .crit .item{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px}
+  .crit .item .num{font-size:12px;font-weight:800;color:var(--coral);letter-spacing:.1em}
+  .crit .item h4{font-size:15px;font-weight:700;margin:6px 0 4px}
+  .crit .item p{font-size:13.5px;color:var(--muted);margin:0}
+
+  /* roles */
+  .roles{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
+  .roles .col{background:#fff;border:1px solid var(--line);border-radius:10px;padding:24px}
+  .roles .col.yes{border-top:4px solid var(--green)}
+  .roles .col.no{border-top:4px solid #c0594a}
+  .roles h4{font-size:15px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+  .roles ul{list-style:none}
+  .roles li{font-size:14px;padding:6px 0 6px 22px;position:relative;color:#3a352d}
+  .roles .yes li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+  .roles .no li::before{content:"✕";position:absolute;left:0;color:#c0594a;font-weight:800}
+  .roles .note{font-size:12.5px;color:var(--muted);margin-top:14px;font-style:italic}
+
+  /* benefits */
+  .benefits{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  .benefit{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 22px}
+  .benefit h4{font-size:15px;font-weight:700;margin-bottom:5px}
+  .benefit p{font-size:13.5px;color:var(--muted);margin:0}
+
+  /* table */
+  table{width:100%;border-collapse:collapse;margin-top:26px;background:#fff;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+  th,td{text-align:left;padding:14px 18px;font-size:14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--green);color:#fff;font-weight:700;width:32%}
+  tr:last-child td{border-bottom:none}
+  td strong{color:var(--ink)}
+
+  /* CTA */
+  .cta-section{background:var(--ink);color:#fff;border-bottom:none;text-align:center}
+  .cta-section h2{color:#fff}
+  .cta-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:32px 0;text-align:left}
+  .cta-step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:18px 16px}
+  .cta-step .n{font-size:12px;font-weight:800;color:var(--coral);letter-spacing:.1em}
+  .cta-step p{font-size:13.5px;color:rgba(255,255,255,.82);margin:8px 0 0}
+  .btn{
+    display:inline-block;background:var(--coral);color:#fff;text-decoration:none;
+    font-weight:700;font-size:17px;padding:16px 40px;border-radius:100px;margin-top:8px;
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(217,119,87,.4)}
+  .cta-links{margin-top:22px;font-size:14px;color:rgba(255,255,255,.7)}
+  .cta-links a{color:#f3cdbc;text-decoration:none;font-weight:600}
+
+  footer{background:var(--green-deep);color:rgba(255,255,255,.65);text-align:center;padding:28px;font-size:13px}
+
+  @media(max-width:680px){
+    section{padding:48px 0}
+    .models,.crit,.roles,.benefits{grid-template-columns:1fr}
+    .cta-steps{grid-template-columns:1fr 1fr}
+    .calc{padding:22px}
+    .result{flex-direction:column;align-items:flex-start}
+    .result .r-year{text-align:left}
+    th{width:40%}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media print{
+    .calc-section,.cta-section{background:#fff!important;color:var(--ink)!important}
+    .calc-section h2,.cta-section h2{color:var(--ink)!important}
+    .btn{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="wordmark">A-PLAYERS</div>
+    <div class="tag">Партнёрская программа · 2026</div>
+    <h1>Для HR-менеджеров и рекрутеров</h1>
+    <p class="sub">Зарабатывайте на кандидатах, которым вы уже отказали</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">О чём программа</div>
+    <h2>Ваш «отказник» — наш потенциальный клиент</h2>
+    <p class="lead">Каждый месяц вы проводите десятки собеседований. Большинство кандидатов не получают оффер — не потому что они слабые, а потому что не подошли под конкретную вакансию. Сильные люди с опытом и амбициями, которые хотят расти.</p>
+    <p>Мы в A-Players Group помогаем именно таким людям — менеджерам по продажам, РОПам, коммерческим директорам и другим управленцам выйти на следующий уровень карьеры через карьерную консультацию и обучение в A-Players Academy.</p>
+    <p>Партнёрская программа — это простой способ монетизировать кандидатов, с которыми вы уже поработали, но не смогли трудоустроить. Вы передаёте контакт, дальше всё берём на себя мы. Вы получаете вознаграждение.</p>
+    <div class="callout">Вы помогаете кандидату найти путь к росту. Мы вам за это платим. Без отрыва от вашей основной работы.</div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Как это работает</div>
+    <h2>Четыре шага — и ваше участие закончено</h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h3>Вы провели первое собеседование</h3><p>Кандидат прошёл интервью, но не получил оффер. Вы видите: сильный человек с опытом в продажах или управлении.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h3>Предлагаете карьерную консультацию — на выбор</h3><p>Либо добавляете ссылку на регистрацию прямо в сообщение с отказом, либо предлагаете консультацию в диалоге — как инструмент увидеть зоны роста под целевую роль. Готовые формулировки для обоих вариантов мы даём.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h3>Наша команда берёт работу на себя</h3><p>Связываемся с кандидатом, записываем и проводим консультацию. Ваше участие заканчивается на шаге 2.</p></div></div>
+      <div class="step"><div class="n">4</div><div><h3>Вы получаете вознаграждение</h3><p>За каждый переданный квал-лид (CPL) или за каждого, кто оплатил обучение (CPA) — на ваш выбор. Выплаты чётко по условиям, без задержек.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Условия вознаграждения</div>
+    <h2>Две модели — выбираете удобную вам</h2>
+    <p class="lead">Совмещается с работой в штате, в агентстве или с фрилансом. Эксклюзивность не требуется.</p>
+    <div class="models">
+      <div class="card">
+        <div class="model-name">Модель 1 — CPA</div>
+        <div class="price">10 000 ₽ <span>/ за оплату</span></div>
+        <p class="desc">За каждого вашего кандидата, который оплатил обучение в A-Players Academy.</p>
+        <ul>
+          <li>Что делаете вы: передаёте контакт квал-лида. Больше ничего.</li>
+          <li>Hold 21 день с момента оплаты кандидатом</li>
+          <li>Атрибуция лида закреплена за вами 180 дней</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="model-name">Модель 2 — CPL</div>
+        <div class="price">500 ₽ <span>/ за квал-лид</span></div>
+        <p class="desc">За каждый переданный квалифицированный лид — независимо от того, купит ли кандидат обучение.</p>
+        <ul>
+          <li>Что делаете вы: передаёте контакт квал-лида с его согласия</li>
+          <li>Оплата не зависит от наших конверсий — предсказуемый доход</li>
+          <li>Выплата раз в месяц, фиксируем передачу в CRM</li>
+        </ul>
+      </div>
+    </div>
+
+    <table>
+      <tr><th>Параметр</th><td>Условие</td></tr>
+      <tr><th>Атрибуция лида</th><td>180 дней — если ваш кандидат купит обучение в течение 6 месяцев, вознаграждение ваше.</td></tr>
+      <tr><th>Hold (для CPA)</th><td>21 день с момента оплаты кандидатом.</td></tr>
+      <tr><th>Выплаты</th><td>Ежемесячно, на самозанятость / ИП / по договору ГПХ.</td></tr>
+      <tr><th>Трекинг</th><td>Персональная ссылка и метка в CRM — прозрачное отслеживание ваших лидов.</td></tr>
+      <tr><th>Комбинирование</th><td>Одна модель на договорной период. Поменять можно при продлении.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="calc-section">
+  <div class="wrap">
+    <div class="eyebrow">Калькулятор дохода</div>
+    <h2>Посчитайте свой доход</h2>
+    <p class="lead">Выберите модель и подвигайте ползунки под свой реальный поток кандидатов.</p>
+
+    <div class="calc">
+      <div class="toggle" role="tablist">
+        <button id="btnCpa" class="active" onclick="setModel('cpa')">CPA<span class="small">10 000 ₽ за оплату обучения</span></button>
+        <button id="btnCpl" onclick="setModel('cpl')">CPL<span class="small">500 ₽ за квал-лид</span></button>
+      </div>
+
+      <div class="field">
+        <label>Квал-лидов в месяц <span class="val" id="leadsVal">20</span></label>
+        <input type="range" id="leads" min="0" max="100" value="20" step="1" oninput="calc()">
+        <div class="hint">Это кандидаты на коммерческие роли, прошедшие личное собеседование и давшие согласие на контакт. Ориентир: примерно ⅔ от числа ваших первых собеседований по таким ролям.</div>
+      </div>
+
+      <div class="field" id="cpaField">
+        <label>Конверсия лида в оплату обучения <span class="val" id="crVal">3%</span></label>
+        <input type="range" id="cr" min="1" max="15" value="3" step="0.5" oninput="calc()">
+        <div class="hint">Доля переданных кандидатов, которые в итоге оплатили обучение. Средний ориентир по нашим воронкам — около 3%.</div>
+      </div>
+
+      <div class="result">
+        <div>
+          <div class="r-label">Ваш доход в месяц</div>
+          <div class="r-month" id="month">— ₽</div>
+        </div>
+        <div class="r-year">
+          <div class="r-label">В год</div>
+          <div class="ry-num" id="year">— ₽</div>
+        </div>
+      </div>
+
+      <p class="calc-foot" id="foot"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Портрет квал-лида</div>
+    <h2>Кого передаём</h2>
+    <p class="lead">Квалифицированный лид соответствует всем четырём критериям одновременно.</p>
+    <div class="crit">
+      <div class="item"><div class="num">01</div><h4>Роль в продажах или управлении</h4><p>Должность входит в список целевых ролей. Опыт в коммерции от 1 года.</p></div>
+      <div class="item"><div class="num">02</div><h4>Прошёл личное первое собеседование</h4><p>Живая встреча или видеозвонок состоялись. Просто отклик или анкета не считаются.</p></div>
+      <div class="item"><div class="num">03</div><h4>Не получил оффер по вашей вакансии</h4><p>Кандидат свободен — вы не смогли его трудоустроить. Это и есть наш потенциальный клиент.</p></div>
+      <div class="item"><div class="num">04</div><h4>Получил приглашение на консультацию — одним из двух способов</h4><p>В сообщении с отказом вы добавляете ссылку на регистрацию на карьерную консультацию — кандидат переходит и записывается сам. Либо прямо в диалоге предлагаете пройти консультацию, чтобы увидеть свои зоны роста под целевую роль. В обоих случаях это предложение ценности, а не просьба.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Целевые роли</div>
+    <h2>Кого передавать, а кого — нет</h2>
+    <div class="roles">
+      <div class="col yes">
+        <h4>✅ Передаём</h4>
+        <ul>
+          <li>Менеджер по продажам с амбициями стать руководителем</li>
+          <li>Руководитель отдела продаж (РОП)</li>
+          <li>Коммерческий директор</li>
+          <li>Директор по продажам</li>
+          <li>Директор по развитию / Business Development</li>
+          <li>Операционный директор</li>
+          <li>Директор по маркетингу</li>
+          <li>CEO / Генеральный директор</li>
+        </ul>
+        <p class="note">Ключевой критерий: опыт в коммерции от 1 года и желание расти в позиции или доходе.</p>
+      </div>
+      <div class="col no">
+        <h4>❌ Не передаём</h4>
+        <ul>
+          <li>Студенты без опыта в продажах</li>
+          <li>Офис-менеджеры, администраторы</li>
+          <li>HR-специалисты, рекрутеры</li>
+          <li>Технические специалисты (IT, инженеры)</li>
+          <li>Кандидаты, получившие оффер</li>
+          <li>Люди с группового собеседования без личного контакта</li>
+          <li>Кандидаты без согласия на контакт</li>
+        </ul>
+        <p class="note">Передача нецелевых лидов снижает ваш рейтинг и может стать основанием для пересмотра условий.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Что вы получаете от нас</div>
+    <h2>Всё для запуска — в день онбординга</h2>
+    <div class="benefits">
+      <div class="benefit"><h4>🎯 Готовые формулировки</h4><p>Шаблон сообщения с отказом со встроенной ссылкой и пара фраз для устного предложения в диалоге. Ничего придумывать не нужно.</p></div>
+      <div class="benefit"><h4>📊 Личный кабинет и трекинг</h4><p>Персональная ссылка и статистика: сколько лидов передано, записалось и оплатило.</p></div>
+      <div class="benefit"><h4>💬 Поддержка на онбординге</h4><p>30-минутный видеозвонок: объясним механику, ответим на вопросы, запустим вас.</p></div>
+      <div class="benefit"><h4>⚡ Быстрая обработка лидов</h4><p>SLA — связываемся с вашим кандидатом в течение 2 часов. Кандидат не «зависает».</p></div>
+      <div class="benefit"><h4>💰 Прозрачные выплаты</h4><p>Ежемесячный акт, фиксированные сроки, никаких сюрпризов.</p></div>
+      <div class="benefit"><h4>🤝 Без эксклюзивности</h4><p>Продолжаете работать там, где работаете. Сотрудничество ничего от вас не требует сверх обычной работы.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Что получает ваш кандидат</div>
+    <h2>Реальная ценность, а не продающий звонок</h2>
+    <p class="lead">Бесплатная карьерная консультация 40–50 минут с экспертом A-Players Group. Кандидат уходит с конкретными артефактами, даже если не покупает обучение.</p>
+    <div class="crit">
+      <div class="item"><div class="num">01</div><h4>Карта уровня по методологии ABCDE</h4><p>Где кандидат сейчас и что нужно для перехода на следующий уровень.</p></div>
+      <div class="item"><div class="num">02</div><h4>Диагностика компетенций под целевую роль</h4><p>Разбор навыков, которых не хватает для желаемой позиции. Без общих слов.</p></div>
+      <div class="item"><div class="num">03</div><h4>План развития на 3 месяца</h4><p>Конкретные шаги: самостоятельно или через Академию. Чёткое понимание, что делать дальше.</p></div>
+      <div class="item"><div class="num">04</div><h4>Аудит резюме + список правок</h4><p>Конкретные изменения, которые делают резюме сильнее.</p></div>
+    </div>
+    <div class="callout" style="margin-top:24px">Ваш кандидат уходит с собеседования не с пустыми руками — а с картой уровня, планом развития и улучшенным резюме. Это ценность для него и сильная рекомендация для вас.</div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="wrap">
+    <div class="eyebrow">Как начать</div>
+    <h2>Запуск занимает один звонок</h2>
+    <div class="cta-steps">
+      <div class="cta-step"><div class="n">ШАГ 1</div><p>Свяжитесь с руководителем партнёрской программы — назначим онбординг на 30 минут.</p></div>
+      <div class="cta-step"><div class="n">ШАГ 2</div><p>На звонке объясним механику, передадим готовые формулировки, настроим трекинг.</p></div>
+      <div class="cta-step"><div class="n">ШАГ 3</div><p>Подпишем договор и выберем модель — CPA или CPL.</p></div>
+      <div class="cta-step"><div class="n">ШАГ 4</div><p>Вы начинаете передавать лидов. Мы начинаем платить.</p></div>
+    </div>
+    <a class="btn" href="https://t.me/vcherepanova">Написать в Telegram → @vcherepanova</a>
+    <div class="cta-links">
+      Сайт программы: <a href="https://a-players.ru/hrpartners">a-players.ru/hrpartners</a>
+    </div>
+  </div>
+</section>
+
+<footer>A-Players Group · a-players.ru · 2026</footer>
+
+<script>
+  var model = 'cpa';
+  function fmt(n){ return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
+  function setModel(m){
+    model = m;
+    document.getElementById('btnCpa').classList.toggle('active', m==='cpa');
+    document.getElementById('btnCpl').classList.toggle('active', m==='cpl');
+    var cpaField = document.getElementById('cpaField');
+    cpaField.style.display = (m==='cpa') ? 'block' : 'none';
+    calc();
+  }
+  function calc(){
+    var leads = +document.getElementById('leads').value;
+    var cr = +document.getElementById('cr').value;
+    document.getElementById('leadsVal').textContent = leads;
+    document.getElementById('crVal').textContent = cr + '%';
+    var month;
+    if(model==='cpa'){
+      month = leads * (cr/100) * 10000;
+      document.getElementById('foot').textContent =
+        leads + ' лидов × ' + cr + '% оплат × 10 000 ₽ = ' + fmt(month) + ' в месяц. Реальный доход зависит от качества лидов и конверсии в оплату.';
+    } else {
+      month = leads * 500;
+      document.getElementById('foot').textContent =
+        leads + ' квал-лидов × 500 ₽ = ' + fmt(month) + ' в месяц — независимо от того, купят ли кандидаты обучение.';
+    }
+    document.getElementById('month').textContent = fmt(month);
+    document.getElementById('year').textContent = fmt(month*12);
+  }
+  setModel('cpa');
+</script>
+</body>
+</html>
